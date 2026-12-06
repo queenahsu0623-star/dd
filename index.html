@@ -12,7 +12,9 @@
 </head><body><iframe id="f" allow="clipboard-write"></iframe>
 <script>
 var EXEC="https://script.google.com/macros/s/AKfycbz7b0Nh-1jxlZJmc8r_LkV0eclw0rrnyV_1xULBWG0RlI0w0crq0Of1IWVvejRh-337mA/exec",LIFF_ID="2013013532-1QgzTgsB",EXTRA="";
-function go(idt){var q=[];if(EXTRA)q.push(EXTRA);if(idt)q.push("idt="+encodeURIComponent(idt));document.getElementById("f").src=EXEC+(q.length?"?"+q.join("&"):"")}
+var P=new URLSearchParams(location.search),M=P.get("m");
+if(!M){var st=P.get("liff.state");if(st){try{M=new URLSearchParams(st.replace(/^[\/?]+/,"")).get("m")}catch(e){}}}
+function go(idt){var q=[];if(EXTRA)q.push(EXTRA);if(M)q.push("m="+encodeURIComponent(M));if(idt)q.push("idt="+encodeURIComponent(idt));document.getElementById("f").src=EXEC+(q.length?"?"+q.join("&"):"")}
 (async function(){
  try{
   await liff.init({liffId:LIFF_ID});
